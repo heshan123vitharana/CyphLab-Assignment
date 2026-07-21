@@ -33,6 +33,7 @@ app.use(
       // Allow requests with no origin (e.g., curl, mobile apps, Postman)
       if (!origin) return callback(null, true);
       if (allowedOrigins.includes(origin)) return callback(null, true);
+      if (origin.endsWith('.vercel.app')) return callback(null, true);
       
       // Instead of throwing an error that becomes a 500, we pass false to reject CORS gracefully
       callback(null, false);
