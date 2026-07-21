@@ -3,7 +3,7 @@ services:
     name: pulse-backend
     env: node
     rootDir: backend
-    buildCommand: npm install && npm run build
+    buildCommand: npm install && npm run build && npx prisma db push --accept-data-loss && node prisma/seed_direct.js && node prisma/create_admin.js
     startCommand: npm start
     envVars:
       - key: DATABASE_URL
